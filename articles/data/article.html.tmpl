@@ -1,0 +1,161 @@
+<!--
+Simple template for every single article that needs to get placed onto 
+the site. I figured this would also be easy to write a generator for 
+in the case I want to take markdown notes and convert it into this format
+then commit it to Github with an easy auto deployment.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Article Title — NotAFed</title>
+    <link rel="stylesheet" href="./articles.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="topbar-brand">
+                <span class="topbar-sigil">~/</span>
+            </a>
+            <a href="/" class="topbar-back">← back</a>
+        </div>
+    </nav>
+
+    <div class="page-wrap">
+
+        <!-- HEADER -->
+        <header class="article-header">
+            <h1 class="article-title">
+                How the page cache gets confused: a deep dive into folio aliasing
+            </h1>
+
+            <div class="article-meta">
+                <div class="meta-item">
+                    <span class="meta-label">date</span>
+                    <span>2024-11-02</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">read</span>
+                    <span>12 min</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">by</span>
+                    <span>A. Holloway</span>
+                </div>
+            </div>
+
+            <div class="article-tags">
+                <span class="tag">kernel</span>
+                <span class="tag">memory safety</span>
+                <span class="tag">linux</span>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <article class="article-body">
+
+            <p>
+                This is your introduction paragraph. Start with a hook or summary of what you're
+                discussing. Keep it conversational but technical. Reference the problem you're
+                solving or the insight you're sharing.
+            </p>
+
+            <h2>Section One</h2>
+
+            <p>
+                Body paragraphs go here. Use simple, readable language. Break up longer ideas
+                into multiple paragraphs. The monospace font makes things feel technical naturally.
+            </p>
+
+            <figure>
+                <img src="https://via.placeholder.com/760x400/0d0d0d/7a7671?text=Image+Placeholder" alt="Descriptive alt text">
+                <figcaption class="figure-caption">A brief caption explaining what the image shows.</figcaption>
+            </figure>
+
+            <p>
+                Continue your narrative. You can reference code, concepts, or research inline.
+            </p>
+
+            <h3>Subsection</h3>
+
+            <p>
+                Smaller subsections for breaking down complex topics. Keep the hierarchy flat—
+                no more than two levels deep.
+            </p>
+
+            <h2>Code Examples</h2>
+
+            <p>
+                For code snippets, use the code block below:
+            </p>
+
+            <div class="code-block">
+                <div class="code-label">kernel/mm/page-cache.c</div>
+                <code>static inline void folio_alias_check(struct folio *folio)
+{
+    if (unlikely(folio->flags & FOLIO_ALIASED)) {
+        pr_warn("Memory aliasing detected\n");
+        dump_stack();
+    }
+}</code>
+            </div>
+
+            <p>
+                Explain what the code does and why it matters. Keep code blocks short (10–20 lines).
+            </p>
+
+            <h2>Quotes &amp; Callouts</h2>
+
+            <p>
+                Use blockquotes for emphasis or to attribute ideas:
+            </p>
+
+            <blockquote>
+                "The page cache is responsible for more memory safety issues than most developers realize.
+                Understanding how aliasing breaks the assumptions is critical for kernel work."
+            </blockquote>
+
+            <p>
+                Follow up with context about why this quote matters.
+            </p>
+
+            <h2>Lists</h2>
+
+            <p>
+                You can use lists for clarity:
+            </p>
+
+            <ul>
+                <li>First key point or finding</li>
+                <li>Second observation with supporting detail</li>
+                <li>Third conclusion or takeaway</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+
+            <p>
+                Wrap up with a summary of what you covered and why it matters. Point readers to
+                related work, next steps, or open questions. Keep it brief—2–3 sentences max.
+            </p>
+
+        </article>
+
+        <!-- FOOTER -->
+        <footer class="article-footer">
+            <a href="/" class="footer-back">← all articles</a>
+            <span>© 2024 A. Holloway</span>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
+
